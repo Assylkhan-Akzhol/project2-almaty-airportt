@@ -1,0 +1,9 @@
+problem,rows_affected,decision
+Exact duplicate rows,20,Drop repeated copies
+Mixed date formats,12,Parse explicit ISO or DD.MM.YYYY; output ISO local time
+Control method spelling/whitespace,12,Strip whitespace and normalize labels
+Service time in mixed units,12,"Convert minutes to seconds, round to 2 decimals"
+Missing derived traffic group,12,"Rebuild group from flights_per_hour (1–2 low, 3 medium, 4–5 high)"
+Missing target waiting time,5,Exclude; do not impute outcome
+Impossible negative waiting time,5,Exclude; true value cannot be recovered from raw record
+High waiting times (IQR flag),227,Retain valid simulated queue observations; high waits are plausible under congestion
