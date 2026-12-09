@@ -1,0 +1,26 @@
+file,column,meaning,type,unit,allowed_range,missing_value_code
+data_clean.csv,observation_id,Synthetic passenger record ID,Text,ID,SIM0001–SIM2010,Blank in raw; none allowed in clean
+data_clean.csv,window_id,Simulated arrival hour (one window = one clock hour),Category,ID,W001–W201,Blank in raw; none allowed in clean
+data_clean.csv,arrival_window,"Start of the simulated hour, Almaty time (UTC+5)",Datetime,Local time,"26 Oct–9 Dec 2026, on the hour; ISO",Blank in raw; none allowed in clean
+data_clean.csv,flights_per_hour,"International arrivals in the hour, taken from the real board slot",Integer,Flights,1–5,Blank in raw; none allowed in clean
+data_clean.csv,flight_batch,Order of the passenger's flight within the hour,Integer,Index,1 to flights_per_hour,Blank in raw; none allowed in clean
+data_clean.csv,flight_no,Real flight number from the board slot,Text,Code,e.g. TK 450,Blank in raw; none allowed in clean
+data_clean.csv,schedule_slot,Real board hour the window copies (links to arrivals_hourly.csv),Datetime,Local time,10 Dec 00:00–11 Dec 17:00 2026,Blank in raw; none allowed in clean
+data_clean.csv,arriving_passengers,Simulated international passengers in the hour,Integer,People,70–720,Blank in raw; none allowed in clean
+data_clean.csv,manual_counters,Staffed manual booths (assumption),Integer,Counters,10–18,Blank in raw; none allowed in clean
+data_clean.csv,qgate_units,Working Q-Gates (assumption),Integer,Gates,3–6,Blank in raw; none allowed in clean
+data_clean.csv,eligible_qgate,"Allowed to use a Q-Gate (citizen 16+), simulated",Category,None,Yes / No,Blank in raw; none allowed in clean
+data_clean.csv,control_method,Queue the passenger used,Category,None,Manual / Q-Gate,Blank in raw; none allowed in clean
+data_clean.csv,service_time_sec,Time at the booth or gate,Decimal,Seconds,15–250,Blank in raw; none allowed in clean
+data_clean.csv,waiting_time_min,Time from joining the queue to reaching a booth (TARGET for H0),Decimal,Minutes,≥0; finite,Blank in raw; none allowed in clean
+data_clean.csv,traffic_group,Derived group from flights_per_hour,Category,None,Low (1–2) / Medium (3) / High (4–5),Blank in raw; none allowed in clean
+data_clean.csv,data_origin,Record provenance,Category,None,Real schedule + simulated passenger,Blank in raw; none allowed in clean
+arrivals_board_raw.csv,board_date,Date shown on the arrivals board,Date,DD.MM.YYYY,10.12.2026–11.12.2026,None missing
+arrivals_board_raw.csv,scheduled_time,Scheduled arrival time,Time,HH:MM local,00:00–23:55,None missing
+arrivals_board_raw.csv,origin,Departure city as written on the board,Text,City,Any,None missing
+arrivals_board_raw.csv,flight_no,Flight number,Text,Code,e.g. KC 856,None missing
+arrivals_board_raw.csv,cancelled,Board showed CANCELLED,Category,None,Yes / No,None missing
+arrivals_board_raw.csv,source_url,Page the row was read from,Text,URL,alaport.com,None missing
+arrivals_board_raw.csv,retrieved_at,When the board was read,Datetime,Local time,2026-12-10 00:40,None missing
+arrivals_hourly.csv,hour,Clock hour (complete hours only),Datetime,Local time,10 Dec 00:00–11 Dec 17:00,None missing
+arrivals_hourly.csv,international_arrivals,"International, not cancelled arrivals scheduled in that hour",Integer,Flights,0–5,None missing

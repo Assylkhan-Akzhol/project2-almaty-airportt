@@ -1,0 +1,3 @@
+test,method,n_group1,n_group2,mean_group1,mean_group2,difference,t,df,p_value,ci95_low,ci95_high,decision,data_origin
+1: High vs low traffic,One-sided Welch t-test,55,108,6.453583838383837,1.950951646090535,4.502632192293302,6.071854775164783,69.15638426492089,3.028972799243033e-08,3.0233242342125126,5.981940150374092,H0 rejected,Real schedule + simulated passengers
+2: Manual vs Q-Gate,One-sided paired t-test,154,154,4.913417748917749,0.023597402597402593,4.889820346320346,9.081324476446397,153.0,2.549052973884459e-16,3.826067834959113,5.9535728576815785,H0 rejected,Real schedule + simulated passengers
